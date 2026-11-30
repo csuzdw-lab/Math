@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初一数学｜一元一次方程专项互动训练</title>
+<style>
+:root{--blue:#2563eb;--blue2:#eff6ff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--greenbg:#f0fdf4;--red:#b91c1c;--redbg:#fef2f2}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font-family:"Microsoft YaHei",system-ui,sans-serif;line-height:1.65}
+.wrap{max-width:920px;margin:28px auto;padding:0 16px}.hero{background:linear-gradient(135deg,#173f8a,#3478e5);color:white;border-radius:20px;padding:26px 28px;box-shadow:0 12px 28px #1e40af22}
+.hero h1{margin:0 0 8px;font-size:clamp(22px,4vw,30px)}.hero p{margin:0;color:#eaf2ff}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{font-size:13px;background:#ffffff20;border:1px solid #ffffff45;padding:5px 10px;border-radius:99px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 5px 18px #0f172a08}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter,.btn{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 13px;cursor:pointer;font:inherit}.filter.active{background:var(--blue2);border-color:#93c5fd;color:#1d4ed8;font-weight:700}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:flex;gap:16px;color:var(--muted);font-size:14px}.bar{height:8px;background:#eaf0f7;border-radius:99px;overflow:hidden;margin-top:16px}.bar>i{display:block;height:100%;background:var(--blue);width:0;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:14px}.tag{display:inline-block;background:#f1f5f9;border-radius:99px;padding:3px 10px;font-size:12px;color:#475569}
+.question{font-size:19px;font-weight:700;margin:16px 0 18px;line-height:1.7}.options{display:grid;gap:10px}.option{width:100%;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;cursor:pointer;font:inherit;transition:.15s}.option:hover:not(:disabled){border-color:#93c5fd;background:#f8fbff}.option .letter{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#f1f5f9;margin-right:9px;font-weight:700;color:#475569}.option.correct{border-color:#4ade80;background:var(--greenbg);color:#166534}.option.wrong{border-color:#f87171;background:var(--redbg);color:#991b1b}
+.feedback{display:none;margin-top:16px;padding:14px 16px;border-radius:12px}.feedback.show{display:block}.feedback.good{background:var(--greenbg);border:1px solid #bbf7d0}.feedback.bad{background:var(--redbg);border:1px solid #fecaca}.feedback strong{display:block;margin-bottom:5px}.explain{font-size:14px;color:#334155}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.result{text-align:center;padding:18px 8px}.score{font-size:46px;font-weight:800;color:var(--blue);line-height:1.2}.review{margin-top:16px;text-align:left}.review details{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:9px 0}.review summary{cursor:pointer;font-weight:600}.small{font-size:13px;color:var(--muted)}
+@media(max-width:600px){.hero{padding:21px}.panel{padding:16px}.question{font-size:17px}.stats{width:100%;justify-content:space-between}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>初一数学｜一元一次方程专项互动训练</h1>
+<p>围绕五类重点题型设计。点击选项即时判分，查看解题思路，完成后可复盘错题。</p>
+<div class="chips"><span class="chip">解一元一次方程</span><span class="chip">根据题意列方程</span><span class="chip">行程与相遇</span><span class="chip">销售与工程</span><span class="chip">综合应用</span></div>
+</header>
+<section class="panel">
+<div class="toolbar">
+<div class="filters" id="filters">
+<button class="filter active" data-cat="全部">全部题型</button>
+<button class="filter" data-cat="方程计算">方程计算</button>
+<button class="filter" data-cat="列方程">列方程</button>
+<button class="filter" data-cat="行程相遇">行程相遇</button>
+<button class="filter" data-cat="销售工程">销售工程</button>
+<button class="filter" data-cat="综合应用">综合应用</button>
+</div>
+<button class="btn" id="restartTop">重新练习</button>
+</div>
+<div class="stats"><span id="progressText">第 1 / 15 题</span><span id="scoreText">答对 0 题</span><span id="accuracyText">正确率 —</span></div>
+<div class="bar"><i id="progressBar"></i></div>
+</section>
+<main class="panel" id="quizPanel">
+<div class="qmeta"><span id="category" class="tag">方程计算</span><span id="difficulty">基础巩固</span></div>
+<div class="question" id="question"></div>
+<div class="options" id="options"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="btn" id="prevBtn">上一题</button><button class="btn primary" id="nextBtn" disabled>下一题</button></div>
+</main>
+<section class="panel" id="resultPanel" hidden>
+<div class="result">
+<div class="small">本次训练成绩</div><div class="score" id="finalScore">0 / 15</div><h2 id="resultTitle">继续加油</h2><p id="resultSummary"></p>
+<button class="btn primary" id="retryBtn">再练一次</button>
+</div>
+<div class="review"><h3>答题回顾与错题解析</h3><div id="reviewList"></div></div>
+</section>
+<p class="small" style="text-align:center;margin:18px 0 30px">建议：先独立思考，再点击选项；做错后重点看“等量关系”和“列式理由”。</p>
+</div>
+<script>
+const bank = [
+{cat:"方程计算",level:"基础巩固",q:"解方程：3x + 7 = 22。",o:["x = 3","x = 5","x = 7","x = 9"],a:1,e:"移项：3x = 22 − 7 = 15；系数化为1：x = 15 ÷ 3 = 5。注意移项要变号。"},
+{cat:"方程计算",level:"基础巩固",q:"解方程：2(x − 3) = 10。",o:["x = 2","x = 5","x = 8","x = 10"],a:2,e:"先去括号：2x − 6 = 10；移项得2x = 16，所以x = 8。"},
+{cat:"方程计算",level:"难度提升",q:"解方程：x/3 − (x − 2)/2 = 1。",o:["x = 0","x = 2","x = 6","x = −6"],a:0,e:"两边同乘6：2x−3(x−2)=6；去括号得2x−3x+6=6，化简−x=0，所以x=0。"},
+{cat:"列方程",level:"基础巩固",q:"一个数的3倍比它大8，设这个数为x，正确的方程是？",o:["3x + 8 = x","3x − x = 8","x − 3x = 8","3(x + 8) = x"],a:1,e:"“一个数的3倍”是3x，“比它大8”表示3x比x多8，所以3x−x=8。"},
+{cat:"列方程",level:"基础巩固",q:"小明买了2支笔和1本本子共花14元，本子8元。设每支笔x元，方程是？",o:["2x + 8 = 14","x + 8 = 14","2(x + 8) = 14","2x − 8 = 14"],a:0,e:"总价=笔的总价+本子的价格，即2x+8=14。"},
+{cat:"列方程",level:"难度提升",q:"甲数比乙数的2倍少3，甲、乙两数的和为18。设乙数为x，方程是？",o:["2x−3+x=18","2(x−3)=18","x−3+2=18","2x+3+x=18"],a:0,e:"乙数为x，甲数为2x−3。根据两数和为18，列出(2x−3)+x=18。"},
+{cat:"行程相遇",level:"基础巩固",q:"两地相距120千米，甲、乙两人同时相向而行，速度分别为40千米/时和20千米/时。几小时相遇？",o:["1小时","2小时","3小时","4小时"],a:1,e:"相向而行，速度和=40+20=60千米/时。相遇时间=总路程÷速度和=120÷60=2小时。"},
+{cat:"行程相遇",level:"难度提升",q:"甲、乙两地相距180千米。甲从A地出发，每小时行40千米；乙同时从B地出发，每小时行50千米，相向而行。设x小时后相遇，方程是？",o:["40x+50x=180","50x−40x=180","40x+50=180","90+x=180"],a:0,e:"相遇时两人走过的路程之和等于总路程：40x+50x=180。解得x=2小时。"},
+{cat:"行程相遇",level:"难度提升",q:"甲每小时走5千米，乙每小时走3千米，两人同地同向出发，甲先走2小时后乙出发。乙出发后几小时追上甲？",o:["2小时","3小时","4小时","5小时"],a:3,e:"甲先走2小时，领先路程为5×2=10千米。速度差为5−3=2千米/时，追及时间=10÷2=5小时。"},
+{cat:"销售工程",level:"基础巩固",q:"某商品进价80元，按100元标价打八折出售。每件商品的利润是多少元？",o:["0元","10元","20元","−10元"],a:0,e:"售价=100×0.8=80元；利润=售价−进价=80−80=0元。"},
+{cat:"销售工程",level:"难度提升",q:"一项工程，甲队单独做需要12天完成。甲队每天完成工程的几分之几？",o:["1/6","1/12","12","1/2"],a:1,e:"把总工程量看作单位1，工作效率=工作总量÷工作时间=1÷12=1/12。"},
+{cat:"销售工程",level:"难度提升",q:"某商品按进价提高25%定价，再打八折出售，售价为100元。设进价为x元，方程是？",o:["1.25x×0.8=100","1.25x+0.8=100","x×0.8=100","1.25(x−0.8)=100"],a:0,e:"标价=进价×(1+25%)=1.25x；打八折后的售价=1.25x×0.8，因此等于100。"},
+{cat:"综合应用",level:"综合挑战",q:"一个两位数，十位数字为x，个位数字比十位数字大2。这个两位数可表示为？",o:["10x + (x+2)","x + 10(x+2)","10(x+2)+x","10x+2"],a:0,e:"两位数=十位数字×10+个位数字，所以是10x+(x+2)。"},
+{cat:"综合应用",level:"综合挑战",q:"某班学生分组，若每组6人，则多出4人；若每组7人，则少3人。设小组数为x，方程是？",o:["6x+4=7x−3","6x−4=7x+3","6(x+4)=7(x−3)","6x+7x=4+3"],a:0,e:"学生总人数不变。按每组6人还多4人，总人数为6x+4；按每组7人还少3人，总人数为7x−3。两者相等。"},
+{cat:"综合应用",level:"综合挑战",q:"一段路，先以每小时4千米走了x小时，再以每小时6千米走了1小时，共走了14千米。方程是？",o:["4x+6=14","4+6x=14","(4+6)(x+1)=14","4x−6=14"],a:0,e:"总路程=第一段路程+第二段路程，即4x+6×1=14。解得x=2小时。"}
+];
+let pool=[...bank], index=0, answers={}, locked=false;
+const $=id=>document.getElementById(id);
+function render(){
+ const q=pool[index]; locked=answers[index]!==undefined;
+ $("category").textContent=q.cat; $("difficulty").textContent=q.level;
+ $("question").textContent=(index+1)+". "+q.q;
+ $("options").innerHTML="";
+ q.o.forEach((op,i)=>{
+  const b=document.createElement("button"); b.className="option";
+  b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span>'+op;
+  if(locked){b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===answers[index]&&i!==q.a)b.classList.add("wrong");}
+  b.addEventListener("click",()=>choose(i)); $("options").appendChild(b);
+ });
+ const fb=$("feedback");fb.className="feedback";fb.innerHTML="";
+ if(locked){const ok=answers[index]===q.a;fb.classList.add("show",ok?"good":"bad");fb.innerHTML='<strong>'+(ok?'✓ 回答正确！':'✗ 还需要再想一想')+'</strong><div class="explain"><b>解题思路：</b>'+q.e+'</div>';}
+ $("prevBtn").disabled=index===0;
+ $("nextBtn").disabled=!locked;
+ $("nextBtn").textContent=index===pool.length-1?"查看成绩":"下一题";
+ $("progressText").textContent=`第 ${index+1} / ${pool.length} 题`;
+ const done=Object.keys(answers).length, correct=pool.filter((q,i)=>answers[i]===q.a).length;
+ $("scoreText").textContent=`答对 ${correct} 题`;
+ $("accuracyText").textContent=`已完成 ${done} 题`;
+ $("progressBar").style.width=((index+1)/pool.length*100)+"%";
+}
+function choose(i){if(locked)return;answers[index]=i;render();}
+function next(){if(!locked)return;if(index<pool.length-1){index++;render();}else showResult();}
+function showResult(){
+ $("quizPanel").hidden=true;$("resultPanel").hidden=false;
+ const correct=pool.filter((q,i)=>answers[i]===q.a).length;
+ $("finalScore").textContent=`${correct} / ${pool.length}`;
+ const rate=correct/pool.length;
+ $("resultTitle").textContent=rate===1?"太棒了，全部正确！":rate>=.8?"掌握得不错，继续保持！":"完成练习，再针对错题巩固！";
+ $("resultSummary").textContent=`正确率 ${(rate*100).toFixed(0)}%。建议重点复习答错题目的解题依据。`;
+ $("reviewList").innerHTML="";
+ pool.forEach((q,i)=>{
+  const ok=answers[i]===q.a, d=document.createElement("details");
+  const chosen=answers[i]===undefined?"未作答":q.o[answers[i]];
+  d.innerHTML=`<summary>${i+1}. ${ok?"✓":"✗"} ${q.cat}｜${q.q}</summary><p class="small">你的答案：${chosen}</p><p class="small">正确答案：${q.o[q.a]}</p><p>${q.e}</p>`;
+  $("reviewList").appendChild(d);
+ });
+}
+function reset(){pool=[...bank];index=0;answers={};$("resultPanel").hidden=true;$("quizPanel").hidden=false;render();}
+$("nextBtn").addEventListener("click",next);$("prevBtn").addEventListener("click",()=>{if(index>0){index--;render();}});
+$("restartTop").addEventListener("click",reset);$("retryBtn").addEventListener("click",reset);
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");const cat=b.dataset.cat;pool=cat==="全部"?[...bank]:bank.filter(q=>q.cat===cat);index=0;answers={};$("resultPanel").hidden=true;$("quizPanel").hidden=false;render();});
+render();
+</script>
+</body>
+</html>
