@@ -22,7 +22,14 @@
 .knowledge-item{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfdff}
 .knowledge-item b{display:block;color:#1d4ed8;margin-bottom:4px}
 .knowledge-item span{font-size:14px;color:#475569}
-@media(max-width:600px){.hero{padding:21px}.panel{padding:16px}.question{font-size:17px}.stats{width:100%;justify-content:space-between}.filters{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:5px}.filter{white-space:nowrap;flex:0 0 auto}.knowledge-grid{grid-template-columns:1fr}}
+.mode-switch{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.mode-switch .filter.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.work-panel{border:1px solid #bfdbfe;background:#f8fbff;border-radius:14px;padding:16px}.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}
+.field label{font-size:14px;font-weight:700;color:#334155}.field input,.field textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:11px 12px;font:inherit;background:white;color:var(--ink);min-width:0}.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid #93c5fd;border-color:#60a5fa}.work-hint{font-size:13px;color:var(--muted);margin:10px 0}
+.work-feedback{display:none;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:white}.work-feedback.show{display:block}
+.status-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.status{border-radius:8px;padding:5px 9px;font-size:13px;font-weight:700}.status.good{background:var(--greenbg);color:var(--green)}.status.bad{background:var(--redbg);color:var(--red)}
+.reference{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:14px}.reference p{margin:6px 0}.self-check{display:grid;gap:7px;margin-top:12px;font-size:13px;color:#334155}.self-check label{display:flex;align-items:flex-start;gap:8px}.self-check input{margin-top:4px}.work-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:600px){.hero{padding:21px}.panel{padding:16px}.question{font-size:17px}.stats{width:100%;justify-content:space-between}.filters{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:5px}.filter{white-space:nowrap;flex:0 0 auto}.knowledge-grid{grid-template-columns:1fr}.work-grid{grid-template-columns:1fr}.mode-switch{display:grid;grid-template-columns:1fr 1fr}.mode-switch .filter{white-space:normal}}
 </style>
 </head>
 <body>
@@ -49,7 +56,7 @@
 <div class="knowledge-item"><b>10. 方案选择问题</b><span>总费用＝固定费用＋单位费用×数量；列式比较不同方案</span></div>
 </div>
 <p class="small">解题提醒：先设未知数，再用一句话写清等量关系，最后列方程并检验结果是否符合实际。</p>
-<div class="knowledge-item" style="margin-top:10px"><b>期末压轴题审题清单</b><span>①圈出“不变的量”；②标记先后顺序和时间差；③把不同阶段的数量统一用同一个未知数表示；④先写关系式再列方程；⑤检查单位、取值范围和实际意义。</span></div>
+<div class="knowledge-item" style="margin-top:10px"><b>期末压轴题审题清单</b><span>①圈出“不变的量”；②标记先后顺序和时间差；③把不同阶段的数量统一用同一个未知数表示；④先写关系式再列方程；⑤检查单位、取值范围和实际意义。</span></div><div class="knowledge-item"><b>完整过程作答要求</b><span>每题依次完成：设未知数 → 写等量关系 → 列方程 → 求解并检验。系统会核对方程与最终答案；设元和等量关系需对照参考思路自查。</span></div>
 </details>
 </section>
 <section class="panel">
@@ -86,14 +93,21 @@
 <main class="panel" id="quizPanel">
 <div class="qmeta"><span id="category" class="tag">方程计算</span><span id="difficulty">基础巩固</span></div>
 <div class="question" id="question"></div>
-<div class="options" id="options"></div>
-<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="mode-switch" id="modeSwitch"><button class="filter active" id="writtenModeBtn" type="button">完整过程作答（推荐）</button><button class="filter" id="choiceModeBtn" type="button">选择题自测</button></div>
+<section class="work-panel" id="writtenPanel"><div class="work-grid">
+<div class="field"><label for="setupInput">① 设未知数（用x表示什么？）</label><input id="setupInput" type="text" placeholder="例如：设乙数为x"></div>
+<div class="field"><label for="relationInput">② 写等量关系</label><textarea id="relationInput" placeholder="例如：甲数＋乙数＝两数总和"></textarea></div>
+<div class="field"><label for="equationInput">③ 列方程（统一使用x）</label><input id="equationInput" type="text" placeholder="例如：x+(3x-2)=158"></div>
+<div class="field"><label for="answerInput">④ 求解并写最终答案</label><input id="answerInput" type="text" placeholder="只填题目要求的数值；多问按顺序填写"></div></div>
+<p class="work-hint">提交后系统会自动核对方程是否等价、答案是否正确。方程支持 3x、2(x+1)、分数和小数；多问答案请按题目顺序用逗号分隔。</p>
+<div class="work-actions"><button class="btn primary" id="submitWorkBtn" type="button">提交过程并核对</button></div><div class="work-feedback" id="workFeedback" aria-live="polite"></div></section>
+<section id="choicePanel" hidden><div class="options" id="options"></div><div class="feedback" id="feedback" aria-live="polite"></div></section>
 <div class="actions"><button class="btn" id="prevBtn">上一题</button><button class="btn primary" id="nextBtn" disabled>下一题</button></div>
 </main>
 <section class="panel" id="resultPanel" hidden>
 <div class="result">
 <div class="small">本次训练成绩</div><div class="score" id="finalScore">0 / 30</div><h2 id="resultTitle">继续加油</h2><p id="resultSummary"></p>
-<button class="btn primary" id="retryBtn">再练一次</button>
+<div class="work-actions" style="justify-content:center"><button class="btn primary" id="retryBtn">再练一次</button><button class="btn" id="retryWrongBtn">只练错题</button></div>
 </div>
 <div class="review"><h3>答题回顾与错题解析</h3><div id="reviewList"></div></div>
 </section>
@@ -106,7 +120,7 @@ const bank = [
 {cat:"和差倍问题",level:"期末压轴",q:"甲数比乙数多8，丙数比乙数的2倍少3，三个数的和为165。丙数是多少？",o:["73","75","77","79"],a:2,e:"设乙数为x，则甲数为x+8，丙数为2x−3。由三数和为165，列x+(x+8)+(2x−3)=165，化简4x+5=165，得x=40。因此丙数=2×40−3=77。易错点：丙数的倍数关系是相对乙数，不是相对甲数。"},
 {cat:"年龄问题",level:"拔创训练",q:"爸爸今年42岁，儿子今年12岁。多少年后，爸爸的年龄是儿子的2.5倍？",o:["6年","8年","10年","12年"],a:1,e:"设x年后满足条件。爸爸年龄为42+x，儿子年龄为12+x。列42+x=2.5(12+x)，解得42+x=30+2.5x，12=1.5x，x=8。检验：爸爸50岁，儿子20岁，50÷20=2.5。两人的年龄都要增加x。"},
 {cat:"年龄问题",level:"综合压轴",q:"5年前父亲年龄是儿子的6倍，7年后父亲年龄是儿子的2倍。父亲现在多少岁？",o:["21岁","22岁","23岁","24岁"],a:2,e:"设儿子现在x岁。根据5年前的年龄关系，父亲现在为6(x−5)+5=6x−25。7年后列(6x−25)+7=2(x+7)，解得6x−18=2x+14，x=8。父亲现在为6×(8−5)+5=23岁。注意两个时间点都要分别换算。"},
-{cat:"年龄问题",level:"期末压轴",q:"3年后父亲年龄是儿子的3倍，9年前父亲年龄是儿子的9倍。父亲现在多少岁？",o:["39岁","42岁","45岁","48岁"],a:2,e:"设儿子现在x岁，父亲现在y岁。3年后：y+3=3(x+3)，得y=3x+6。9年前：y−9=9(x−9)，得y=9x−72。联立两个表达式：3x+6=9x−72，解得x=13，y=45。检验：3年后48岁与16岁，9年前36岁与4岁，均符合。"},
+{cat:"年龄问题",level:"期末压轴",q:"3年后父亲年龄是儿子的3倍，9年前父亲年龄是儿子的9倍。父亲现在多少岁？",o:["39岁","42岁","45岁","48岁"],a:2,e:"设儿子现在x岁。由3年后父亲年龄是儿子的3倍，父亲现在年龄可表示为3(x+3)−3。根据9年前的年龄关系，列3(x+3)−3−9=9(x−9)，解得x=13。父亲现在为3×(13+3)−3=45岁。检验：3年后48岁与16岁，9年前36岁与4岁，均符合。"},
 {cat:"数字问题",level:"拔创训练",q:"一个两位数，十位数字与个位数字之和为12；交换两个数字后，新数比原数大18。原数是多少？",o:["39","48","57","66"],a:2,e:"设十位数字为x，则个位数字为12−x。原数为10x+(12−x)，新数为10(12−x)+x。由新数比原数大18，列10(12−x)+x−[10x+(12−x)]=18，化简9(12−2x)=18，解得x=5，个位数字为7，原数57。"},
 {cat:"数字问题",level:"综合压轴",q:"一个两位数的个位数字是十位数字的2倍少1；交换数字后，新数比原数大27。原数是多少？",o:["36","47","58","69"],a:1,e:"设十位数字为x，则个位数字为2x−1。原数为10x+(2x−1)，新数为10(2x−1)+x。由新数比原数大27，列10(2x−1)+x−[10x+(2x−1)]=27，化简9(x−1)=27，得x=4，个位数字为7，原数47。"},
 {cat:"数字问题",level:"期末压轴",q:"一个两位数是它两个数位上数字之和的4倍，交换数字后所得数比原数大27。原数是多少？",o:["36","45","54","63"],a:0,e:"设十位数字为a，个位数字为b。由原数是数字和的4倍，10a+b=4(a+b)，得6a=3b，即b=2a。交换数字后大27，差值为9(b−a)=27，所以b−a=3。代入b=2a，得a=3、b=6，原数36。"},
@@ -114,7 +128,7 @@ const bank = [
 {cat:"销售问题",level:"综合压轴",q:"一批商品每件进价20元，损坏率为5%且不能销售，其余每件按26元售出，全部售完后总利润470元。购进多少件？",o:["80件","90件","100件","120件"],a:2,e:"设购进x件，则可售出95%x件。总成本为20x元，总收入为26×0.95x=24.7x元。根据利润=收入−成本，列24.7x−20x=470，解得4.7x=470，x=100件。检验：损坏5件，售出95件，收入2470元，成本2000元，利润470元。"},
 {cat:"销售问题",level:"期末压轴",q:"某店购进同一种商品100件，进价为每件x元。标价为进价的1.5倍，售出40件时按标价九折，剩下60件按标价八折售完，最终获利2600元。每件进价多少元？",o:["80元","90元","100元","120元"],a:2,e:"标价为1.5x元。前40件收入40×1.5x×0.9=54x；后60件收入60×1.5x×0.8=72x。总收入126x，总成本100x。列126x−100x=2600，解得26x=2600，x=100元。易错点：两批商品折扣不同，必须分段计算收入。"},
 {cat:"工程问题",level:"拔创训练",q:"甲队单独完成一项工程需12天，乙队需18天。甲队先工作3天，乙队再加入，两队共同完成。乙队加入后还需多少天？",o:["5天","27/5天","11/2天","6天"],a:1,e:"设乙队加入后还需x天。甲队共工作(x+3)天，乙队工作x天。把总工程量看作1，列(x+3)/12+x/18=1。两边乘36，得3(x+3)+2x=36，解得5x=27，x=27/5天。关键是甲队比乙队多工作了3天。"},
-{cat:"工程问题",level:"综合压轴",q:"甲、乙两队合作5天后，甲队退出，乙队再单独工作10天恰好完成工程。已知乙队单独完成需30天，甲队单独完成需多少天？",o:["8天","10天","12天","15天"],a:1,e:"设甲队单独完成需x天。合作5天的工作量为5(1/x+1/30)，乙队再做10天的工作量为10/30。列5(1/x+1/30)+10/30=1。化简5/x+1/6+1/3=1，得5/x=1/2，所以x=10天。注意合作阶段两队效率相加，甲退出后只计算乙队效率。"},
+{cat:"工程问题",level:"综合压轴",q:"甲、乙两队合作5天后，甲队退出，乙队再单独工作10天恰好完成工程。已知乙队单独完成需30天，甲队单独完成需多少天？",o:["8天","10天","12天","15天"],a:1,e:"设甲队每天完成工程的工作量为x，则合作5天完成5(x+1/30)，乙队再工作10天完成10/30。列5(x+1/30)+10/30=1，解得x=1/10。甲队单独完成需要1÷(1/10)=10天。用效率设元可以得到一元一次方程。"},
 {cat:"工程问题",level:"期末压轴",q:"甲队单独完成一项工程需18天，乙队需24天。两队先合作若干天，乙队退出后甲队再单独工作3天，恰好完成工程。两队合作了多少天？",o:["60/7天","8天","9天","10天"],a:0,e:"设合作x天。甲、乙合作效率为1/18+1/24=7/72；甲单独工作3天完成1/6。列(7/72)x+1/6=1，得(7/72)x=5/6，解得x=60/7天。易错点：乙队退出后，最后3天只有甲队工作。"},
 {cat:"行程问题",level:"拔创训练",q:"一段300千米的路程，汽车先以每小时60千米行驶2小时，剩余路程以每小时90千米行驶。全程一共用了多少小时？",o:["3.5小时","4小时","4.5小时","5小时"],a:1,e:"设全程用x小时，则后半段用时x−2小时。分段路程之和等于总路程：60×2+90(x−2)=300。解得120+90x−180=300，90x=360，x=4小时。"},
 {cat:"行程问题",level:"综合压轴",q:"同一段路，甲的速度为每小时60千米，乙的速度为每小时72千米，乙比甲少用25分钟。两地相距多少千米？",o:["120千米","135千米","150千米","180千米"],a:2,e:"设路程为x千米。甲用时x/60小时，乙用时x/72小时。25分钟=5/12小时。列x/60−x/72=5/12，通分得x/360=5/12，解得x=150千米。易错点：先把分钟换算成小时。"},
@@ -130,59 +144,74 @@ const bank = [
 {cat:"配套问题",level:"期末压轴",q:"A型礼盒每套用3个红色零件和2个蓝色零件，B型礼盒每套用2个红色零件和4个蓝色零件。共装配36套，红色零件90个全部用完，蓝色零件有120个。蓝色零件剩多少个？",o:["6个","9个","12个","15个"],a:2,e:"设A型礼盒有x套，则B型有36−x套。红色零件全部用完，列3x+2(36−x)=90，解得x=18，所以B型也有18套。蓝色零件实际使用2×18+4×18=108个，原有120个，剩120−108=12个。先用红色零件条件确定两种套数，再检查蓝色零件余量。"},
 {cat:"方案选择问题",level:"拔创训练",q:"手机套餐A月租20元，另按每分钟0.15元收费；套餐B月租35元，另按每分钟0.10元收费。每月通话多少分钟时两种套餐费用相同？",o:["240分钟","280分钟","300分钟","320分钟"],a:2,e:"设每月通话x分钟。A套餐费用为20+0.15x，B套餐费用为35+0.10x。列20+0.15x=35+0.10x，得0.05x=15，x=300分钟。易错点：月租是固定费用，通话费才随分钟数变化。"},
 {cat:"方案选择问题",level:"综合压轴",q:"学校租车有两种方案：A方案固定费用500元，每名学生另收30元；B方案固定费用260元，每名学生另收40元。多少名学生时两种方案费用相同？",o:["20人","22人","24人","26人"],a:2,e:"设学生人数为x。A方案总费用为500+30x，B方案为260+40x。列500+30x=260+40x，解得240=10x，x=24人。可以代回检验：两种方案均为1220元。"},
-{cat:"方案选择问题",level:"期末压轴",q:"打印方案A收固定费用50元，每页另收0.4元；方案B不收固定费用，每页0.9元。若打印160页，选择较便宜的方案能节省多少元？",o:["20元","25元","30元","35元"],a:2,e:"A方案费用=50+0.4×160=114元；B方案费用=0.9×160=144元。选择A方案，节省144−114=30元。若先求临界页数，列50+0.4x=0.9x，得x=100页；160页超过临界点，A方案更便宜。"}
+{cat:"方案选择问题",level:"期末压轴",q:"打印方案A收固定费用50元，每页另收0.4元；方案B不收固定费用，每页0.9元。（1）打印多少页时两种方案费用相同？（2）若打印160页，选择较便宜的方案能节省多少元？",o:["100页，节省30元","100页，节省20元","120页，节省30元","120页，节省40元"],a:0,e:"设打印x页时两方案费用相同。列50+0.4x=0.9x，解得x=100页。打印160页时，A方案费用=50+0.4×160=114元，B方案费用=0.9×160=144元。选择A方案，节省144−114=30元。答案依次为100页、30元。"}
 ];
-let pool=[...bank], index=0, answers={}, locked=false;
+const workModels = [
+{setup:"设乙数为x",relation:"甲数＋乙数＝158",equation:"x+(3x-2)=158",answers:[118],answerText:"118"},
+{setup:"设乙数为x",relation:"甲数＋乙数＋丙数＝186",equation:"x+(x+12)+(2*(x+12)-6)=186",answers:[96],answerText:"96"},
+{setup:"设乙数为x",relation:"甲数＋乙数＋丙数＝165",equation:"x+(x+8)+(2x-3)=165",answers:[77],answerText:"77"},
+{setup:"设x年后爸爸的年龄是儿子的2.5倍",relation:"爸爸年龄＝儿子年龄×2.5",equation:"42+x=2.5*(12+x)",answers:[8],answerText:"8年"},
+{setup:"设儿子现在x岁",relation:"7年后父亲年龄＝儿子年龄×2；父亲现在年龄由5年前关系表示",equation:"6*(x-5)+5+7=2*(x+7)",answers:[23],answerText:"父亲现在23岁"},
+{setup:"设儿子现在x岁",relation:"9年前父亲年龄＝儿子年龄×9；父亲现在年龄可由3年后关系表示",equation:"3*(x+3)-3-9=9*(x-9)",answers:[45],answerText:"父亲现在45岁"},
+{setup:"设十位数字为x，则个位数字为12-x",relation:"交换后的新数－原数＝18",equation:"10*(12-x)+x-(10x+(12-x))=18",answers:[57],answerText:"57"},
+{setup:"设十位数字为x，则个位数字为2x-1",relation:"交换后的新数－原数＝27",equation:"10*(2x-1)+x-(10x+(2x-1))=27",answers:[47],answerText:"47"},
+{setup:"设十位数字为x，由原数是数字和的4倍可得个位数字为2x",relation:"交换后的新数－原数＝27",equation:"10*(2x)+x-(10x+2x)=27",answers:[36],answerText:"36"},
+{setup:"设商品进价为x元",relation:"实际售价－进价＝利润",equation:"1.5*x*0.9-8-x=31",answers:[150],answerText:"150元"},
+{setup:"设购进商品x件",relation:"总收入－总成本＝总利润；可售数量＝购进数量×95%",equation:"26*0.95*x-20*x=470",answers:[100],answerText:"100件"},
+{setup:"设每件进价为x元",relation:"两批销售收入之和－总成本＝总利润",equation:"40*1.5*x*0.9+60*1.5*x*0.8-100*x=2600",answers:[100],answerText:"100元"},
+{setup:"设乙队加入后还需x天",relation:"甲队完成的工作量＋乙队完成的工作量＝1",equation:"(x+3)/12+x/18=1",answers:[5.4],answerText:"27/5天（5.4天）"},
+{setup:"设甲队每天完成工程的工作量为x",relation:"合作5天的工作量＋乙队单独10天的工作量＝1",equation:"5*(x+1/30)+10/30=1",answers:[10],answerText:"甲队单独完成需10天"},
+{setup:"设两队合作x天",relation:"合作阶段工作量＋甲队最后3天工作量＝1",equation:"7*x/72+3/18=1",answers:[60/7],answerText:"60/7天"},
+{setup:"设全程用x小时",relation:"前2小时路程＋后续路程＝300千米",equation:"60*2+90*(x-2)=300",answers:[4],answerText:"4小时"},
+{setup:"设两地相距x千米",relation:"甲用时－乙用时＝25分钟",equation:"x/60-x/72=25/60",answers:[150],answerText:"150千米"},
+{setup:"设降速后还剩x千米",relation:"实际总用时＝计划用时＋1小时",equation:"2+x/60=5",answers:[180],answerText:"180千米"},
+{setup:"设乙车出发后x小时相遇",relation:"甲车路程＋乙车路程＝450千米",equation:"60*(x+0.5)+80*x=450",answers:[3],answerText:"3小时"},
+{setup:"设乙车出发后x小时相遇",relation:"甲车路程＋乙车路程＝290千米；相遇点到A地的距离等于甲车路程",equation:"50*(x+1)+70*x=290",answers:[2,150],answerText:"2小时；距A地150千米"},
+{setup:"设乙车出发后x小时相遇",relation:"甲车路程＋乙车路程＝485千米；相遇点到A地的距离等于甲车路程",equation:"70*(x+0.5)+80*x=485",answers:[3,245],answerText:"3小时；距A地245千米"},
+{setup:"设甲出发x秒后追上乙",relation:"追及路程差＝速度差×时间",equation:"(8-5)*x=150",answers:[50],answerText:"50秒"},
+{setup:"设甲出发x小时后追上乙",relation:"追及路程差＝速度差×时间；乙先行40分钟",equation:"(6-4.5)*x=4.5*40/60",answers:[2],answerText:"2小时"},
+{setup:"设甲出发x秒后追上乙",relation:"甲比乙多跑的路程＝乙先行路程",equation:"(5-4)*x=4*20",answers:[80],answerText:"80秒"},
+{setup:"设A型套装生产x套，则B型生产40-x套",relation:"A零件总数＝A型用量＋B型用量",equation:"3*x+2*(40-x)=100",answers:[20],answerText:"20套"},
+{setup:"设A型礼盒有x套，则B型有32-x套",relation:"红色零件总数＝两种礼盒所用红色零件之和",equation:"4*x+2*(32-x)=112",answers:[24],answerText:"24套"},
+{setup:"设A型礼盒有x套，则B型有36-x套",relation:"红色零件总数＝两种礼盒所用红色零件之和；剩余蓝色零件＝库存－使用量",equation:"3*x+2*(36-x)=90",answers:[12],answerText:"蓝色零件剩12个"},
+{setup:"设每月通话x分钟",relation:"A套餐总费用＝B套餐总费用",equation:"20+0.15*x=35+0.10*x",answers:[300],answerText:"300分钟"},
+{setup:"设学生人数为x",relation:"A方案总费用＝B方案总费用",equation:"500+30*x=260+40*x",answers:[24],answerText:"24人"},
+{setup:"设两方案费用相同时打印x页",relation:"A方案总费用＝B方案总费用；节省金额＝较贵方案费用－较便宜方案费用",equation:"50+0.4*x=0.9*x",answers:[100,30],answerText:"100页；节省30元"}
+];
+bank.forEach((q,i)=>q.work=workModels[i]);
+
+let pool=[...bank],index=0,answers={},drafts={},locked=false,currentMode="written";
 const $=id=>document.getElementById(id);
-function applyFilters(){
- pool=bank.filter(q=>(selectedCat==="全部"||q.cat===selectedCat)&&(selectedLevel==="全部难度"||q.level===selectedLevel));
- index=0;answers={};$("resultPanel").hidden=true;$("quizPanel").hidden=false;render();
-}
-function render(){
- const q=pool[index]; locked=answers[index]!==undefined;
- $("category").textContent=q.cat; $("difficulty").textContent=q.level;
- $("question").textContent=(index+1)+". "+q.q;
- $("options").innerHTML="";
- q.o.forEach((op,i)=>{
-  const b=document.createElement("button"); b.className="option";
-  b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span>'+op;
-  if(locked){b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===answers[index]&&i!==q.a)b.classList.add("wrong");}
-  b.addEventListener("click",()=>choose(i)); $("options").appendChild(b);
- });
- const fb=$("feedback");fb.className="feedback";fb.innerHTML="";
- if(locked){const ok=answers[index]===q.a;fb.classList.add("show",ok?"good":"bad");fb.innerHTML='<strong>'+(ok?'✓ 回答正确！':'✗ 还需要再想一想')+'</strong><div class="explain"><b>解题思路：</b>'+q.e+'</div>';}
- $("prevBtn").disabled=index===0;
- $("nextBtn").disabled=!locked;
- $("nextBtn").textContent=index===pool.length-1?"查看成绩":"下一题";
- $("progressText").textContent=`第 ${index+1} / ${pool.length} 题`;
- const done=Object.keys(answers).length, correct=pool.filter((q,i)=>answers[i]===q.a).length;
- $("scoreText").textContent=`答对 ${correct} 题`;
- $("accuracyText").textContent=`已完成 ${done} 题`;
- $("progressBar").style.width=((index+1)/pool.length*100)+"%";
-}
-function choose(i){if(locked)return;answers[index]=i;render();}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function tokenize(raw){let s=String(raw||"").toLowerCase().replace(/方程\s*[:：]?/g,"").replace(/[×·]/g,"*").replace(/÷/g,"/").replace(/[−－–]/g,"-").replace(/[（）]/g,c=>c==="（"?"(":")").replace(/\s+/g,"");const ts=s.match(/\d+(?:\.\d+)?|x|[()+\-*/=]/g)||[];if(ts.join("")!==s||ts.filter(t=>t==="=").length!==1)return null;const out=[];for(const t of ts){const p=out[out.length-1];if(p!==undefined&&/^(?:\d+(?:\.\d+)?|x|\))$/.test(p)&&/^(?:x|\()$/.test(t))out.push("*");out.push(t);}return out;}
+function parseEq(raw){const t=tokenize(raw);if(!t)return null;let p=0,bad=false;const plus=(u,v)=>({a:u.a+v.a,b:u.b+v.b}),minus=(u,v)=>({a:u.a-v.a,b:u.b-v.b});const times=(u,v)=>{if(Math.abs(u.a)>1e-10&&Math.abs(v.a)>1e-10){bad=true;return {a:0,b:0};}return {a:u.a*v.b+v.a*u.b,b:u.b*v.b};};
+function primary(){const v=t[p++];if(v==="("){const z=expr();if(t[p++]!==")")bad=true;return z;}if(v==="x")return {a:1,b:0};if(v!==undefined&&/^\d/.test(v))return {a:0,b:Number(v)};bad=true;return {a:0,b:0};}
+function unary(){if(t[p]==="+"){p++;return unary();}if(t[p]==="-"){p++;const z=unary();return {a:-z.a,b:-z.b};}return primary();}
+function term(){let z=unary();while(t[p]==="*"||t[p]==="/"){const op=t[p++],v=unary();if(op==="*")z=times(z,v);else if(Math.abs(v.a)>1e-10||Math.abs(v.b)<1e-12){bad=true;z={a:0,b:0};}else z={a:z.a/v.b,b:z.b/v.b};}return z;}
+function expr(){let z=term();while(t[p]==="+"||t[p]==="-"){const op=t[p++],v=term();z=op==="+"?plus(z,v):minus(z,v);}return z;}
+const l=expr();if(t[p++]!=="=")return null;const r=expr();if(bad||p!==t.length||!Number.isFinite(l.a+l.b+r.a+r.b))return null;return minus(l,r);}
+function eqOK(user,expected){const u=parseEq(user),v=parseEq(expected);if(!u||!v||Math.abs(u.a)<1e-10||Math.abs(v.a)<1e-10)return false;return Math.abs(u.a*v.b-v.a*u.b)<1e-7*Math.max(1,Math.abs(u.a*v.b),Math.abs(v.a*u.b));}
+function nums(raw){const ms=String(raw||"").match(/-?\d+(?:\.\d+)?(?:\/-?\d+(?:\.\d+)?)?/g)||[];return ms.map(s=>{if(s.includes("/")){const p=s.split("/").map(Number);return p[1]?p[0]/p[1]:NaN;}return Number(s);});}
+function answerOK(user,expected){const a=nums(user);return a.length===expected.length&&a.every((v,i)=>Number.isFinite(v)&&Math.abs(v-expected[i])<1e-6);}
+function correct(r){return !!r&&(r.mode==="choice"?r.correct:r.equationCorrect&&r.answerCorrect);}
+function applyFilters(){pool=bank.filter(q=>(selectedCat==="全部"||q.cat===selectedCat)&&(selectedLevel==="全部难度"||q.level===selectedLevel));index=0;answers={};drafts={};$("resultPanel").hidden=true;$("quizPanel").hidden=false;render();}
+function renderMode(){$("writtenPanel").hidden=currentMode!=="written";$("choicePanel").hidden=currentMode!=="choice";$("writtenModeBtn").classList.toggle("active",currentMode==="written");$("choiceModeBtn").classList.toggle("active",currentMode==="choice");$("writtenModeBtn").disabled=locked&&currentMode!=="written";$("choiceModeBtn").disabled=locked&&currentMode!=="choice";}
+function showWork(r){const q=pool[index],m=q.work,fb=$("workFeedback");if(!r||r.mode!=="written"){fb.className="work-feedback";fb.innerHTML="";return;}fb.className="work-feedback show";fb.innerHTML='<div class="status-row"><span class="status '+(r.equationCorrect?"good":"bad")+'">方程核验：'+(r.equationCorrect?"正确":"需要检查")+'</span><span class="status '+(r.answerCorrect?"good":"bad")+'">答案核验：'+(r.answerCorrect?"正确":"需要检查")+'</span></div>'+'<p><b>'+(r.equationCorrect&&r.answerCorrect?"本题完整作答正确！":"请对照下面的参考过程订正。")+'</b></p>'+'<div class="reference"><p><b>参考设元：</b>'+esc(m.setup)+'</p><p><b>参考等量关系：</b>'+esc(m.relation)+'</p><p><b>参考方程：</b><code>'+esc(m.equation)+'</code></p><p><b>参考答案：</b>'+esc(m.answerText)+'</p><p><b>详细解析：</b>'+esc(q.e)+'</p></div>'+'<div class="self-check"><label><input type="checkbox" id="setupSelfCheck" '+(r.setupSelf?"checked":"")+'> 我已核对：自己的设元与参考设元表达的是同一个未知量</label><label><input type="checkbox" id="relationSelfCheck" '+(r.relationSelf?"checked":"")+'> 我已核对：自己的等量关系没有遗漏或颠倒</label></div>'+'<div class="work-actions"><button class="btn" id="editWorkBtn" type="button">修改本题作答</button></div>';$("setupSelfCheck").addEventListener("change",e=>r.setupSelf=e.target.checked);$("relationSelfCheck").addEventListener("change",e=>r.relationSelf=e.target.checked);$("editWorkBtn").addEventListener("click",()=>{drafts[index]={setup:r.setup,relation:r.relation,equation:r.equation,answer:r.answer};delete answers[index];locked=false;render();});}
+function render(){const q=pool[index],r=answers[index];locked=!!r;if(r)currentMode=r.mode;$("category").textContent=q.cat;$("difficulty").textContent=q.level;$("question").textContent=(index+1)+". "+q.q;const d=drafts[index]||r||{};$("setupInput").value=d.setup||"";$("relationInput").value=d.relation||"";$("equationInput").value=d.equation||"";$("answerInput").value=d.answer||"";["setupInput","relationInput","equationInput","answerInput"].forEach(id=>$(id).disabled=locked);$("submitWorkBtn").disabled=locked;$("options").innerHTML="";q.o.forEach((op,i)=>{const b=document.createElement("button");b.className="option";b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span>'+esc(op);if(r&&r.mode==="choice"){b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===r.choice&&i!==q.a)b.classList.add("wrong");}else b.addEventListener("click",()=>choose(i));$("options").appendChild(b);});const fb=$("feedback");fb.className="feedback";fb.innerHTML="";if(r&&r.mode==="choice"){fb.classList.add("show",r.correct?"good":"bad");fb.innerHTML='<strong>'+(r.correct?"✓ 回答正确！":"✗ 需要订正")+'</strong><div class="explain"><b>参考解题思路：</b>'+esc(q.e)+'</div>';}showWork(r);renderMode();$("prevBtn").disabled=index===0;$("nextBtn").disabled=!locked;$("nextBtn").textContent=index===pool.length-1?"查看成绩":"下一题";$("progressText").textContent="第 "+(index+1)+" / "+pool.length+" 题";const done=Object.keys(answers).length,score=pool.filter((q,i)=>correct(answers[i])).length;$("scoreText").textContent="完整正确 "+score+" 题";$("accuracyText").textContent="已完成 "+done+" 题";$("progressBar").style.width=((index+1)/pool.length*100)+"%";}
+function choose(i){if(locked)return;answers[index]={mode:"choice",choice:i,correct:i===pool[index].a};render();}
+function submitWork(){if(locked)return;const v={setup:$("setupInput").value.trim(),relation:$("relationInput").value.trim(),equation:$("equationInput").value.trim(),answer:$("answerInput").value.trim()};drafts[index]=v;if(Object.values(v).some(x=>!x)){const fb=$("workFeedback");fb.className="work-feedback show";fb.textContent="请先完成四项：设未知数、等量关系、方程和最终答案，再提交。";return;}const m=pool[index].work;answers[index]={mode:"written",...v,equationCorrect:eqOK(v.equation,m.equation),answerCorrect:answerOK(v.answer,m.answers),setupSelf:false,relationSelf:false};render();}
 function next(){if(!locked)return;if(index<pool.length-1){index++;render();}else showResult();}
-function showResult(){
- $("quizPanel").hidden=true;$("resultPanel").hidden=false;
- const correct=pool.filter((q,i)=>answers[i]===q.a).length;
- $("finalScore").textContent=`${correct} / ${pool.length}`;
- const rate=correct/pool.length;
- $("resultTitle").textContent=rate===1?"太棒了，全部正确！":rate>=.8?"掌握得不错，继续保持！":"完成练习，再针对错题巩固！";
- $("resultSummary").textContent=`正确率 ${(rate*100).toFixed(0)}%。建议重点复习答错题目的解题依据。`;
- $("reviewList").innerHTML="";
- pool.forEach((q,i)=>{
-  const ok=answers[i]===q.a, d=document.createElement("details");
-  const chosen=answers[i]===undefined?"未作答":q.o[answers[i]];
-  d.innerHTML=`<summary>${i+1}. ${ok?"✓":"✗"} ${q.cat}｜${q.q}</summary><p class="small">你的答案：${chosen}</p><p class="small">正确答案：${q.o[q.a]}</p><p>${q.e}</p>`;
-  $("reviewList").appendChild(d);
- });
-}
+function showResult(){$("quizPanel").hidden=true;$("resultPanel").hidden=false;const score=pool.filter((q,i)=>correct(answers[i])).length,written=pool.filter((q,i)=>answers[i]&&answers[i].mode==="written");const eq=written.filter(q=>answers[pool.indexOf(q)].equationCorrect).length,ans=written.filter(q=>answers[pool.indexOf(q)].answerCorrect).length;$("finalScore").textContent=score+" / "+pool.length;const rate=score/pool.length;$("resultTitle").textContent=rate===1?"太棒了，全部完整正确！":rate>=.8?"掌握得不错，继续保持！":"完成训练，再针对薄弱步骤巩固！";$("resultSummary").textContent="完整正确率 "+(rate*100).toFixed(0)+"%。过程作答 "+written.length+" 题，其中方程核验正确 "+eq+" 题、最终答案正确 "+ans+" 题。";$("reviewList").innerHTML="";pool.forEach((q,i)=>{const r=answers[i],ok=correct(r),d=document.createElement("details");let body="";if(r.mode==="choice")body='<p class="small">作答方式：选择题自测；你的答案：'+esc(q.o[r.choice])+'</p><p class="small">正确答案：'+esc(q.o[q.a])+'</p>';else body='<p class="small">作答方式：完整过程；设元：'+esc(r.setup)+'；等量关系：'+esc(r.relation)+'</p><p class="small">你列的方程：'+esc(r.equation)+'（'+(r.equationCorrect?"核验正确":"需订正")+'）</p><p class="small">你的最终答案：'+esc(r.answer)+'（'+(r.answerCorrect?"正确":"需订正")+'）</p><p class="small">参考方程：'+esc(q.work.equation)+'；参考答案：'+esc(q.work.answerText)+'</p>';d.innerHTML='<summary>'+(i+1)+'. '+(ok?"✓":"✗")+' '+esc(q.cat)+'｜'+esc(q.q)+'</summary>'+body+'<p>'+esc(q.e)+'</p>';$("reviewList").appendChild(d);});$("retryWrongBtn").disabled=score===pool.length;}
 function reset(){applyFilters();}
-$("nextBtn").addEventListener("click",next);$("prevBtn").addEventListener("click",()=>{if(index>0){index--;render();}});
-$("restartTop").addEventListener("click",reset);$("retryBtn").addEventListener("click",reset);
+function retryWrong(){const wrong=pool.filter((q,i)=>!correct(answers[i]));if(!wrong.length)return;pool=wrong;index=0;answers={};drafts={};$("resultPanel").hidden=true;$("quizPanel").hidden=false;render();}
+["setupInput","relationInput","equationInput","answerInput"].forEach(id=>$(id).addEventListener("input",()=>{if(!locked)drafts[index]={setup:$("setupInput").value,relation:$("relationInput").value,equation:$("equationInput").value,answer:$("answerInput").value};}));
+$("writtenModeBtn").addEventListener("click",()=>{if(!locked){currentMode="written";renderMode();}});$("choiceModeBtn").addEventListener("click",()=>{if(!locked){currentMode="choice";renderMode();}});
+$("submitWorkBtn").addEventListener("click",submitWork);$("nextBtn").addEventListener("click",next);$("prevBtn").addEventListener("click",()=>{if(index>0){index--;render();}});
+$("restartTop").addEventListener("click",reset);$("retryBtn").addEventListener("click",reset);$("retryWrongBtn").addEventListener("click",retryWrong);
 $("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;document.querySelectorAll("#filters .filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");selectedCat=b.dataset.cat;applyFilters();});
 $("levels").addEventListener("click",e=>{const b=e.target.closest("button[data-level]");if(!b)return;document.querySelectorAll("#levels .filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");selectedLevel=b.dataset.level;applyFilters();});
 render();
+
 </script>
 </body>
 </html>
