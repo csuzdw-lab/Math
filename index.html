@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>初一数学｜一元一次方程专项互动训练</title>
+<title>初一数学｜一元一次方程应用题专项互动训练</title>
 <style>
 :root{--blue:#2563eb;--blue2:#eff6ff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--greenbg:#f0fdf4;--red:#b91c1c;--redbg:#fef2f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font-family:"Microsoft YaHei",system-ui,sans-serif;line-height:1.65}
@@ -16,29 +16,61 @@
 .question{font-size:19px;font-weight:700;margin:16px 0 18px;line-height:1.7}.options{display:grid;gap:10px}.option{width:100%;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;cursor:pointer;font:inherit;transition:.15s}.option:hover:not(:disabled){border-color:#93c5fd;background:#f8fbff}.option .letter{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#f1f5f9;margin-right:9px;font-weight:700;color:#475569}.option.correct{border-color:#4ade80;background:var(--greenbg);color:#166534}.option.wrong{border-color:#f87171;background:var(--redbg);color:#991b1b}
 .feedback{display:none;margin-top:16px;padding:14px 16px;border-radius:12px}.feedback.show{display:block}.feedback.good{background:var(--greenbg);border:1px solid #bbf7d0}.feedback.bad{background:var(--redbg);border:1px solid #fecaca}.feedback strong{display:block;margin-bottom:5px}.explain{font-size:14px;color:#334155}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
 .result{text-align:center;padding:18px 8px}.score{font-size:46px;font-weight:800;color:var(--blue);line-height:1.2}.review{margin-top:16px;text-align:left}.review details{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:9px 0}.review summary{cursor:pointer;font-weight:600}.small{font-size:13px;color:var(--muted)}
-@media(max-width:600px){.hero{padding:21px}.panel{padding:16px}.question{font-size:17px}.stats{width:100%;justify-content:space-between}}
+.knowledge summary{cursor:pointer;font-weight:700;color:#1d4ed8;font-size:16px}
+.knowledge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.knowledge-item{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfdff}
+.knowledge-item b{display:block;color:#1d4ed8;margin-bottom:4px}
+.knowledge-item span{font-size:14px;color:#475569}
+@media(max-width:600px){.hero{padding:21px}.panel{padding:16px}.question{font-size:17px}.stats{width:100%;justify-content:space-between}.filters{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:5px}.filter{white-space:nowrap;flex:0 0 auto}.knowledge-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="hero">
-<h1>初一数学｜一元一次方程专项互动训练</h1>
-<p>围绕五类重点题型设计。点击选项即时判分，查看解题思路，完成后可复盘错题。</p>
-<div class="chips"><span class="chip">解一元一次方程</span><span class="chip">根据题意列方程</span><span class="chip">行程与相遇</span><span class="chip">销售与工程</span><span class="chip">综合应用</span></div>
+<h1>初一数学｜一元一次方程应用题专项互动训练</h1>
+<p>覆盖截图中的十类常见应用题。先找等量关系，再列方程；点击选项即时判分，查看逐步解析，完成后复盘错题。</p>
+<div class="chips"><span class="chip">和差倍</span><span class="chip">年龄</span><span class="chip">数字</span><span class="chip">销售</span><span class="chip">工程</span><span class="chip">行程</span><span class="chip">相遇</span><span class="chip">追及</span><span class="chip">配套</span><span class="chip">方案选择</span></div>
 </header>
+
+<section class="panel">
+<details class="knowledge">
+<summary>展开查看：10类常见应用题型核心等量关系</summary>
+<div class="knowledge-grid">
+<div class="knowledge-item"><b>1. 和差倍问题</b><span>和＝较大数＋较小数；差＝较大数－较小数；倍数关系按“几倍”表示</span></div>
+<div class="knowledge-item"><b>2. 年龄问题</b><span>年龄差不变；几年后＝现在年龄＋x，几年前＝现在年龄－x</span></div>
+<div class="knowledge-item"><b>3. 数字问题</b><span>两位数＝10×十位数字＋个位数字；交换数位后重新表示</span></div>
+<div class="knowledge-item"><b>4. 销售问题</b><span>利润＝售价－成本；总利润＝总收入－总成本</span></div>
+<div class="knowledge-item"><b>5. 工程问题</b><span>工作总量＝工作效率×工作时间；常把总工程量看作单位1</span></div>
+<div class="knowledge-item"><b>6. 行程问题</b><span>路程＝速度×时间；注意单位统一，分段路程相加</span></div>
+<div class="knowledge-item"><b>7. 相遇问题</b><span>甲走的路程＋乙走的路程＝总路程；相向而行常用速度和</span></div>
+<div class="knowledge-item"><b>8. 追及问题</b><span>追赶路程差＝速度差×时间；追赶者速度必须大于被追者</span></div>
+<div class="knowledge-item"><b>9. 配套问题</b><span>各部分数量满足固定配套比例；套数要同时满足各零件数量</span></div>
+<div class="knowledge-item"><b>10. 方案选择问题</b><span>总费用＝固定费用＋单位费用×数量；列式比较不同方案</span></div>
+</div>
+<p class="small">解题提醒：先设未知数，再用一句话写清等量关系，最后列方程并检验结果是否符合实际。</p>
+</details>
+</section>
 <section class="panel">
 <div class="toolbar">
 <div class="filters" id="filters">
 <button class="filter active" data-cat="全部">全部题型</button>
+<button class="filter" data-cat="和差倍问题">和差倍</button>
+<button class="filter" data-cat="年龄问题">年龄</button>
+<button class="filter" data-cat="数字问题">数字</button>
+<button class="filter" data-cat="销售问题">销售</button>
+<button class="filter" data-cat="工程问题">工程</button>
+<button class="filter" data-cat="行程问题">行程</button>
+<button class="filter" data-cat="相遇问题">相遇</button>
+<button class="filter" data-cat="追及问题">追及</button>
+<button class="filter" data-cat="配套问题">配套</button>
+<button class="filter" data-cat="方案选择问题">方案选择</button>
 <button class="filter" data-cat="方程计算">方程计算</button>
-<button class="filter" data-cat="列方程">列方程</button>
-<button class="filter" data-cat="行程相遇">行程相遇</button>
-<button class="filter" data-cat="销售工程">销售工程</button>
-<button class="filter" data-cat="综合应用">综合应用</button>
+<button class="filter" data-cat="基础列方程">基础列方程</button>
+<button class="filter" data-cat="分组问题">分组</button>
 </div>
 <button class="btn" id="restartTop">重新练习</button>
 </div>
-<div class="stats"><span id="progressText">第 1 / 15 题</span><span id="scoreText">答对 0 题</span><span id="accuracyText">正确率 —</span></div>
+<div class="stats"><span id="progressText">第 1 / 35 题</span><span id="scoreText">答对 0 题</span><span id="accuracyText">正确率 —</span></div>
 <div class="bar"><i id="progressBar"></i></div>
 </section>
 <main class="panel" id="quizPanel">
@@ -50,30 +82,51 @@
 </main>
 <section class="panel" id="resultPanel" hidden>
 <div class="result">
-<div class="small">本次训练成绩</div><div class="score" id="finalScore">0 / 15</div><h2 id="resultTitle">继续加油</h2><p id="resultSummary"></p>
+<div class="small">本次训练成绩</div><div class="score" id="finalScore">0 / 35</div><h2 id="resultTitle">继续加油</h2><p id="resultSummary"></p>
 <button class="btn primary" id="retryBtn">再练一次</button>
 </div>
 <div class="review"><h3>答题回顾与错题解析</h3><div id="reviewList"></div></div>
 </section>
-<p class="small" style="text-align:center;margin:18px 0 30px">建议：先独立思考，再点击选项；做错后重点看“等量关系”和“列式理由”。</p>
+<p class="small" style="text-align:center;margin:18px 0 30px">建议：先独立思考，再点击选项；做错后重点看“等量关系”和“列式理由”。相遇题注意相向而行，追及题注意快者追慢者。</p>
 </div>
 <script>
 const bank = [
 {cat:"方程计算",level:"基础巩固",q:"解方程：3x + 7 = 22。",o:["x = 3","x = 5","x = 7","x = 9"],a:1,e:"移项：3x = 22 − 7 = 15；系数化为1：x = 15 ÷ 3 = 5。注意移项要变号。"},
 {cat:"方程计算",level:"基础巩固",q:"解方程：2(x − 3) = 10。",o:["x = 2","x = 5","x = 8","x = 10"],a:2,e:"先去括号：2x − 6 = 10；移项得2x = 16，所以x = 8。"},
 {cat:"方程计算",level:"难度提升",q:"解方程：x/3 − (x − 2)/2 = 1。",o:["x = 0","x = 2","x = 6","x = −6"],a:0,e:"两边同乘6：2x−3(x−2)=6；去括号得2x−3x+6=6，化简−x=0，所以x=0。"},
-{cat:"列方程",level:"基础巩固",q:"一个数的3倍比它大8，设这个数为x，正确的方程是？",o:["3x + 8 = x","3x − x = 8","x − 3x = 8","3(x + 8) = x"],a:1,e:"“一个数的3倍”是3x，“比它大8”表示3x比x多8，所以3x−x=8。"},
-{cat:"列方程",level:"基础巩固",q:"小明买了2支笔和1本本子共花14元，本子8元。设每支笔x元，方程是？",o:["2x + 8 = 14","x + 8 = 14","2(x + 8) = 14","2x − 8 = 14"],a:0,e:"总价=笔的总价+本子的价格，即2x+8=14。"},
-{cat:"列方程",level:"难度提升",q:"甲数比乙数的2倍少3，甲、乙两数的和为18。设乙数为x，方程是？",o:["2x−3+x=18","2(x−3)=18","x−3+2=18","2x+3+x=18"],a:0,e:"乙数为x，甲数为2x−3。根据两数和为18，列出(2x−3)+x=18。"},
-{cat:"行程相遇",level:"基础巩固",q:"两地相距120千米，甲、乙两人同时相向而行，速度分别为40千米/时和20千米/时。几小时相遇？",o:["1小时","2小时","3小时","4小时"],a:1,e:"相向而行，速度和=40+20=60千米/时。相遇时间=总路程÷速度和=120÷60=2小时。"},
-{cat:"行程相遇",level:"难度提升",q:"甲、乙两地相距180千米。甲从A地出发，每小时行40千米；乙同时从B地出发，每小时行50千米，相向而行。设x小时后相遇，方程是？",o:["40x+50x=180","50x−40x=180","40x+50=180","90+x=180"],a:0,e:"相遇时两人走过的路程之和等于总路程：40x+50x=180。解得x=2小时。"},
-{cat:"行程相遇",level:"难度提升",q:"甲每小时走5千米，乙每小时走3千米，两人同地同向出发，甲先走2小时后乙出发。乙出发后几小时追上甲？",o:["2小时","3小时","4小时","5小时"],a:3,e:"甲先走2小时，领先路程为5×2=10千米。速度差为5−3=2千米/时，追及时间=10÷2=5小时。"},
-{cat:"销售工程",level:"基础巩固",q:"某商品进价80元，按100元标价打八折出售。每件商品的利润是多少元？",o:["0元","10元","20元","−10元"],a:0,e:"售价=100×0.8=80元；利润=售价−进价=80−80=0元。"},
-{cat:"销售工程",level:"难度提升",q:"一项工程，甲队单独做需要12天完成。甲队每天完成工程的几分之几？",o:["1/6","1/12","12","1/2"],a:1,e:"把总工程量看作单位1，工作效率=工作总量÷工作时间=1÷12=1/12。"},
-{cat:"销售工程",level:"难度提升",q:"某商品按进价提高25%定价，再打八折出售，售价为100元。设进价为x元，方程是？",o:["1.25x×0.8=100","1.25x+0.8=100","x×0.8=100","1.25(x−0.8)=100"],a:0,e:"标价=进价×(1+25%)=1.25x；打八折后的售价=1.25x×0.8，因此等于100。"},
-{cat:"综合应用",level:"综合挑战",q:"一个两位数，十位数字为x，个位数字比十位数字大2。这个两位数可表示为？",o:["10x + (x+2)","x + 10(x+2)","10(x+2)+x","10x+2"],a:0,e:"两位数=十位数字×10+个位数字，所以是10x+(x+2)。"},
-{cat:"综合应用",level:"综合挑战",q:"某班学生分组，若每组6人，则多出4人；若每组7人，则少3人。设小组数为x，方程是？",o:["6x+4=7x−3","6x−4=7x+3","6(x+4)=7(x−3)","6x+7x=4+3"],a:0,e:"学生总人数不变。按每组6人还多4人，总人数为6x+4；按每组7人还少3人，总人数为7x−3。两者相等。"},
-{cat:"综合应用",level:"综合挑战",q:"一段路，先以每小时4千米走了x小时，再以每小时6千米走了1小时，共走了14千米。方程是？",o:["4x+6=14","4+6x=14","(4+6)(x+1)=14","4x−6=14"],a:0,e:"总路程=第一段路程+第二段路程，即4x+6×1=14。解得x=2小时。"}
+{cat:"和差倍问题",level:"基础巩固",q:"一个数的3倍比它大8，设这个数为x，正确的方程是？",o:["3x + 8 = x","3x − x = 8","x − 3x = 8","3(x + 8) = x"],a:1,e:"“一个数的3倍”是3x，“比它大8”表示3x比x多8，所以3x−x=8。"},
+{cat:"基础列方程",level:"基础巩固",q:"小明买了2支笔和1本本子共花14元，本子8元。设每支笔x元，方程是？",o:["2x + 8 = 14","x + 8 = 14","2(x + 8) = 14","2x − 8 = 14"],a:0,e:"总价=笔的总价+本子的价格，即2x+8=14。"},
+{cat:"和差倍问题",level:"难度提升",q:"甲数比乙数的2倍少3，甲、乙两数的和为18。设乙数为x，方程是？",o:["2x−3+x=18","2(x−3)=18","x−3+2=18","2x+3+x=18"],a:0,e:"乙数为x，甲数为2x−3。根据两数和为18，列出(2x−3)+x=18。"},
+{cat:"相遇问题",level:"基础巩固",q:"两地相距120千米，甲、乙两人同时相向而行，速度分别为40千米/时和20千米/时。几小时相遇？",o:["1小时","2小时","3小时","4小时"],a:1,e:"相向而行，速度和=40+20=60千米/时。相遇时间=总路程÷速度和=120÷60=2小时。"},
+{cat:"相遇问题",level:"难度提升",q:"甲、乙两地相距180千米。甲每小时行40千米，乙每小时行50千米，两人同时相向而行。设x小时后相遇，方程是？",o:["40x+50x=180","50x−40x=180","40x+50=180","90+x=180"],a:0,e:"相遇时两人走过的路程之和等于总路程：40x+50x=180。解得x=2小时。"},
+{cat:"追及问题",level:"难度提升",q:"甲每小时走5千米，乙每小时走3千米，两人同地同向出发，乙先走2小时后甲出发。甲出发后几小时追上乙？",o:["2小时","3小时","4小时","5小时"],a:1,e:"乙先走2小时，领先路程为3×2=6千米。速度差为5−3=2千米/时，追及时间=6÷2=3小时。追赶者甲的速度必须更快。"},
+{cat:"销售问题",level:"基础巩固",q:"某商品进价80元，按100元标价打八折出售。每件商品的利润是多少元？",o:["0元","10元","20元","−10元"],a:0,e:"售价=100×0.8=80元；利润=售价−进价=80−80=0元。"},
+{cat:"工程问题",level:"难度提升",q:"一项工程，甲队单独做需要12天完成。甲队每天完成工程的几分之几？",o:["1/6","1/12","12","1/2"],a:1,e:"把总工程量看作单位1，工作效率=工作总量÷工作时间=1÷12=1/12。"},
+{cat:"销售问题",level:"难度提升",q:"某商品按进价提高25%定价，再打八折出售，售价为100元。设进价为x元，方程是？",o:["1.25x×0.8=100","1.25x+0.8=100","x×0.8=100","1.25(x−0.8)=100"],a:0,e:"标价=进价×(1+25%)=1.25x；打八折后的售价=1.25x×0.8，因此等于100。"},
+{cat:"数字问题",level:"综合挑战",q:"一个两位数，十位数字为x，个位数字比十位数字大2。这个两位数可表示为？",o:["10x + (x+2)","x + 10(x+2)","10(x+2)+x","10x+2"],a:0,e:"两位数=十位数字×10+个位数字，所以是10x+(x+2)。"},
+{cat:"分组问题",level:"综合挑战",q:"某班学生分组，若每组6人，则多出4人；若每组7人，则少3人。设小组数为x，方程是？",o:["6x+4=7x−3","6x−4=7x+3","6(x+4)=7(x−3)","6x+7x=4+3"],a:0,e:"学生总人数不变。按每组6人还多4人，总人数为6x+4；按每组7人还少3人，总人数为7x−3。两者相等。"},
+{cat:"行程问题",level:"综合挑战",q:"一段路，先以每小时4千米走了x小时，再以每小时6千米走了1小时，共走了14千米。方程是？",o:["4x+6=14","4+6x=14","(4+6)(x+1)=14","4x−6=14"],a:0,e:"总路程=第一段路程+第二段路程，即4x+6×1=14。解得x=2小时。"},
+
+{cat:"和差倍问题",level:"基础巩固",q:"两个数的和是56，大数是小数的3倍。设小数为x，大数是多少？",o:["12","14","16","42"],a:3,e:"设小数为x，则大数为3x。由x+3x=56，得4x=56，x=14；大数=3×14=42。"},
+{cat:"和差倍问题",level:"难度提升",q:"甲、乙两数相差18，甲数是乙数的2倍。甲数是多少？",o:["18","24","36","42"],a:2,e:"设乙数为x，则甲数为2x。根据差为18，列2x−x=18，解得x=18，所以甲数=2×18=36。"},
+{cat:"年龄问题",level:"基础巩固",q:"爸爸今年40岁，儿子今年10岁。几年后爸爸的年龄是儿子的3倍？",o:["3年","4年","5年","6年"],a:2,e:"设x年后爸爸是儿子的3倍。年龄差始终不变，列40+x=3(10+x)，解得x=5。检验：爸爸45岁，儿子15岁，45=3×15。"},
+{cat:"年龄问题",level:"难度提升",q:"妈妈今年36岁，女儿今年12岁。几年前妈妈的年龄是女儿的4倍？",o:["2年前","3年前","4年前","5年前"],a:2,e:"设x年前，则妈妈36−x岁，女儿12−x岁。列36−x=4(12−x)，解得x=4。检验：当时妈妈32岁、女儿8岁。"},
+{cat:"数字问题",level:"基础巩固",q:"一个两位数，个位数字比十位数字大2，两个数位上的数字之和是10。这个两位数是多少？",o:["35","46","57","64"],a:1,e:"设十位数字为x，则个位数字为x+2。列x+(x+2)=10，解得x=4，个位数字为6，所以两位数是46。"},
+{cat:"数字问题",level:"难度提升",q:"一个两位数的十位数字为x，个位数字比十位数字的2倍少1，两个数位上的数字之和为8。这个两位数是多少？",o:["24","35","46","57"],a:1,e:"个位数字为2x−1。列x+(2x−1)=8，解得x=3，个位数字为5，所以这个两位数是35。"},
+{cat:"销售问题",level:"基础巩固",q:"文具店购进若干本笔记本，每本进价4元、售价5元，全部售出后获利24元。设购进x本，方程是？",o:["4x+5x=24","5x−4=24","5x−4x=24","4x−5x=24"],a:2,e:"总收入为5x元，总成本为4x元。利润=总收入−总成本，所以5x−4x=24，解得x=24本。"},
+{cat:"销售问题",level:"难度提升",q:"某商品按进价提高20%定价，再打九折出售，实际售价为108元。设进价为x元，方程是？",o:["1.2x×0.9=108","1.2x+0.9=108","0.9x=108","1.2(x−0.9)=108"],a:0,e:"提高20%后的定价是1.2x，打九折后的售价是1.2x×0.9。列方程1.08x=108，解得进价x=100元。"},
+{cat:"工程问题",level:"基础巩固",q:"甲队单独完成一项工程需要6天，乙队单独完成需要3天。两队合作完成这项工程需要几天？",o:["1天","2天","3天","4天"],a:1,e:"把总工程量看作1。甲的效率为1/6，乙的效率为1/3，合作效率为1/6+1/3=1/2，所以时间=1÷1/2=2天。"},
+{cat:"工程问题",level:"难度提升",q:"甲队单独完成一项工程需要10天，乙队需要15天。两队合作x天完成工程的一半，方程是？",o:["x/10+x/15=1/2","x/10−x/15=1/2","10x+15x=1/2","x(10+15)=1/2"],a:0,e:"甲x天完成x/10，乙x天完成x/15。两队合做的工作量为x/10+x/15，题目要求完成总工程的一半，因此等于1/2。解得x=3天。"},
+{cat:"行程问题",level:"基础巩固",q:"小明骑车每小时行12千米，骑行x小时后步行半小时，步行速度为每小时4千米，总路程为14千米。x是多少？",o:["0.5小时","1小时","1.5小时","2小时"],a:1,e:"骑车路程为12x千米，步行路程为4×0.5=2千米。列12x+2=14，解得x=1小时。"},
+{cat:"行程问题",level:"难度提升",q:"一段240千米的路程，先以每小时60千米行驶2小时，剩余路程以每小时80千米行驶。设全程共用x小时，方程是？",o:["60×2+80(x−2)=240","60x+80×2=240","60×2+80x=240","(60+80)x=240"],a:0,e:"全程时间为x小时，后半段时间是x−2小时。分段路程相加等于总路程：60×2+80(x−2)=240，解得x=3.5小时。"},
+{cat:"相遇问题",level:"基础巩固",q:"两地相距240千米，甲、乙两车同时从两地相向而行，速度分别为50千米/时和70千米/时。几小时后相遇？",o:["1小时","1.5小时","2小时","2.5小时"],a:2,e:"相遇时两车路程和为240千米。速度和=50+70=120千米/时，相遇时间=240÷120=2小时。"},
+{cat:"相遇问题",level:"难度提升",q:"甲、乙两地相距230千米。甲车先从A地出发，速度为50千米/时；1小时后乙车从B地出发，速度为40千米/时，两车相向而行。乙出发后几小时相遇？",o:["1小时","2小时","3小时","4小时"],a:1,e:"设乙出发后x小时相遇，则甲行驶了x+1小时。相遇时路程和为总路程：50(x+1)+40x=230，解得x=2小时。"},
+{cat:"追及问题",level:"基础巩固",q:"甲每秒跑8米，乙每秒跑6米，乙先跑5秒后甲才从同地同向出发。甲出发后几秒追上乙？",o:["10秒","12秒","15秒","18秒"],a:2,e:"乙先跑5秒，领先8? 注意乙速度是6米/秒，领先路程=6×5=30米。速度差=8−6=2米/秒。追及时间=30÷2=15秒。"},
+{cat:"追及问题",level:"难度提升",q:"步行者每小时走4千米，先出发1小时；骑车者随后从同地同向出发，速度为12千米/时。骑车者出发后几小时追上步行者？",o:["0.25小时","0.5小时","1小时","1.5小时"],a:1,e:"步行者先走1小时，领先4千米。速度差=12−4=8千米/时，追及时间=4÷8=0.5小时。"},
+{cat:"配套问题",level:"基础巩固",q:"每套产品需要2个A零件和3个B零件。现有A零件24个、B零件39个，A零件全部用完配套，能配成多少套？B零件剩多少个？",o:["12套，余3个B件","12套，余2个B件","8套，余3个B件","13套，余0个B件"],a:0,e:"设配成x套。A零件全部用完，2x=24，得x=12。需要B零件3×12=36个，原有39个，所以剩39−36=3个。"},
+{cat:"配套问题",level:"难度提升",q:"一套桌椅由1张桌子和2把椅子组成。现有桌子和椅子共45件，恰好全部配成套。设能配成x套，方程是？",o:["x+2x=45","2x+x=30","x+2=45","3+x=45"],a:0,e:"每套有1张桌子和2把椅子，共3件。x套需要x张桌子、2x把椅子，总数为x+2x=45，解得x=15套。"},
+{cat:"方案选择问题",level:"基础巩固",q:"打车有两种计费方案：A方案起步价8元，每千米1.5元；B方案起步价3元，每千米2元。行驶多少千米时两种方案费用相同？",o:["8千米","10千米","12千米","15千米"],a:1,e:"设行驶x千米。A方案费用为8+1.5x，B方案费用为3+2x。列8+1.5x=3+2x，解得x=10千米。"},
+{cat:"方案选择问题",level:"难度提升",q:"打印有两种方案：A方案收固定费用18元，另按每页0.5元计费；B方案不收固定费用，每页0.8元。打印多少页时两种方案费用相同？",o:["40页","50页","60页","70页"],a:2,e:"设打印x页。A方案费用为18+0.5x，B方案费用为0.8x。列18+0.5x=0.8x，解得x=60页。"}
 ];
 let pool=[...bank], index=0, answers={}, locked=false;
 const $=id=>document.getElementById(id);
